@@ -2,20 +2,6 @@ import express from "express";
 import Thread from "../models/Thread.js";
 import getAPIresponse from "../utils/openai.js";
 const router = express.Router();
-
-// router.post("/thread", async (req, res) => {
-//   try{
-//        const thread=new Thread({
-//         threadId:"xyz123",
-//         title:"My first Chat"
-//        })
-//        const response=await thread.save();
-//        res.send(response);
-//   }catch(err){
-//     console.log(err);
-//     res.status(500).json({ error: "Server Error: cannot save thread" });
-//   }
-// });
 router.get("/thread",async(req,res)=>{
   try{
      const threads=await Thread.find({}).sort({updatedAt:-1});
@@ -64,7 +50,7 @@ router.post("/chat", async (req, res) => {
     if (!thread) {
       thread = new Thread({
         threadId,
-        title: message.substring(0, 20),
+        title: message.substring(0, 40),
         messages: [{ role: "user", content: message }]
       });
     } else {
