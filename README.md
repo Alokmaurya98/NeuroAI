@@ -2,7 +2,7 @@
 
 > Ask anything. Understand instantly. No tab-switching, no overload.
 
-🌐 **Live Demo:** [neuroai-1-knq4.onrender.com](https://neuroai-1-knq4.onrender.com/)
+🌐 **Live Demo:** [https://neuroai.devs.li/](https://neuroai.devs.li/)
 
 ---
 
