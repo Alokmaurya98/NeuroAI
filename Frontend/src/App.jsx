@@ -12,6 +12,7 @@ function App() {
   const [prevChats, setPrevChats] = useState([]); //stores all chats of curr threads
   const [newChat, setNewChat] = useState(true);
   const [allThreads, setAllThreads] = useState([]);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const providerValues = {
     prompt, setPrompt,
@@ -25,8 +26,21 @@ function App() {
   return (
     <div className='app'>
       <MyContext.Provider value={providerValues}>
-          <Sidebar></Sidebar>
-          <ChatWindow></ChatWindow>
+          <Sidebar
+            mobileOpen={mobileSidebarOpen}
+            onClose={() => setMobileSidebarOpen(false)}
+          />
+          {mobileSidebarOpen && (
+            <button
+              type="button"
+              className="mobileBackdrop"
+              aria-label="Close navigation menu"
+              onClick={() => setMobileSidebarOpen(false)}
+            />
+          )}
+          <ChatWindow
+            onOpenSidebar={() => setMobileSidebarOpen(true)}
+          />
         </MyContext.Provider>
     </div>
   )

@@ -1,331 +1,363 @@
 .chatWindow {
-    background: radial-gradient(circle at top, #0f172a, #020617);
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(255, 107, 53, 0.055) 0%, transparent 70%),
+    var(--bg-main);
+  position: relative;
 }
 
 /* =====================
-   NAVBAR
+   TOP NAVBAR
 ===================== */
-
 .navbar {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2.2rem;
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  width: 100%;
+  height: 56px;
+  flex-shrink: 0;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-default);
+  position: relative;
+  z-index: 20;
 }
 
-.navbar span {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #e5e7eb;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    letter-spacing: 0.3px;
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.navbar span i {
-    color: #60a5fa;
-    font-size: 0.85rem;
+.mobileMenuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.mobileMenuBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navTitle {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.navBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--semantic-success);
 }
 
 /* =====================
-   USER ICON
+   USER MENU & DROPDOWN
 ===================== */
-
 .userIconDiv {
-    position: relative;
+  position: relative;
 }
 
 .userIcon {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    height: 36px;
-    width: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  height: 36px;
+  width: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    transform 0.15s var(--ease-out),
+    background-color 0.15s var(--ease-out),
+    color 0.15s var(--ease-out),
+    border-color 0.15s var(--ease-out);
 }
 
 .userIcon:hover {
-    transform: scale(1.08);
-    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.5);
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: rgba(255, 107, 53, 0.45);
+  transform: translateY(-1px);
 }
 
-/* =====================
-   INPUT AREA
-===================== */
-
-.chatInput {
-    width: 100%;
-    padding: 1.2rem 1rem 1.6rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
+.userIcon:active {
+  transform: scale(0.96);
 }
 
-.inputBox {
-    width: 100%;
-    max-width: 760px;
-    position: relative;
-    display: flex;
-    align-items: center;
+.mobileMenuBtn:focus-visible,
+.userIcon:focus-visible,
+.dropDownItem:focus-visible,
+#submit:focus-visible {
+  outline: 2px solid var(--accent-orange-soft);
+  outline-offset: 2px;
 }
-
-/* INPUT */
-input {
-    width: 100%;
-    border: none;
-    background: rgba(15, 23, 42, 0.85);
-    padding: 18px 52px 18px 18px;
-    font-size: 0.9rem;
-    border-radius: 16px;
-    color: #e5e7eb;
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    backdrop-filter: blur(10px);
-    transition: border 0.2s ease, box-shadow 0.2s ease;
-}
-
-input::placeholder {
-    color: #94a3b8;
-}
-
-input:focus {
-    outline: none;
-    border-color: rgba(96, 165, 250, 0.6);
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
-}
-
-/* SEND ICON */
-#submit {
-    cursor: pointer;
-    height: 36px;
-    width: 36px;
-    position: absolute;
-    right: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9ca3af;
-    transition: transform 0.15s ease, color 0.15s ease;
-}
-
-#submit:hover {
-    color: #e5e7eb;
-    transform: translateY(-1px);
-}
-
-/* INFO */
-.info {
-    font-size: 0.75rem;
-    color: #94a3b8;
-    opacity: 0.85;
-}
-
-/* =====================
-   DROPDOWN
-===================== */
 
 .dropDown {
-    position: absolute;
-    top: 4.8rem;
-    right: 2rem;
-    width: 190px;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(14px);
-    padding: 0.5rem;
-    border-radius: 14px;
-    text-align: left;
-    z-index: 1000;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(148, 163, 184, 0.15);
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 204px;
+  padding: 6px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: dropdownEnter 0.15s var(--ease-out);
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .dropDownItem {
-    font-size: 0.85rem;
-    padding: 0.75rem 1rem;
-    cursor: pointer;
-    border-radius: 10px;
-    transition: background 0.2s ease, transform 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: #e5e7eb;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
 }
 
 .dropDownItem:hover {
-    background: rgba(148, 163, 184, 0.12);
-    transform: translateX(4px);
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .dropDownItem i {
-    width: 16px;
-    color: #60a5fa;
+  width: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  transition: color 0.14s var(--ease-out);
+}
+
+.dropDownItem:hover i {
+  color: var(--accent-orange);
 }
 
 /* =====================
-   RESPONSIVE
+   LOADER SLOT
 ===================== */
-
-@media (max-width: 768px) {
-    .navbar {
-        padding: 1rem 1.4rem;
-    }
-
-    input {
-        font-size: 0.85rem;
-    }
-
-    .inputBox {
-        max-width: 100%;
-    }
+.loaderSlot {
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
 }
-.chatWindow {
-    background: radial-gradient(circle at top, #0f172a, #020617);
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+
+.loaderPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 /* =====================
-   NAVBAR
+   COMPOSER / CHAT INPUT
 ===================== */
-
-.navbar {
-    width: 100%;
-    padding: 1rem 2.2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-}
-
-.navbar span {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #e5e7eb;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-
-.navbar span i {
-    color: #60a5fa;
-    font-size: 0.85rem;
-}
-
-.userIconDiv {
-    position: relative;
-}
-
-.userIcon {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    height: 36px;
-    width: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-}
-
-.userIcon:hover {
-    transform: scale(1.08);
-}
-
-/* =====================
-   CHAT INPUT AREA
-===================== */
-
 .chatInput {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1.2rem 1rem 1.6rem;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 8px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-/* ✅ WIDTH MATCHES CHAT COLUMN */
 .inputBox {
-    width: 100%;
-    max-width: 760px;        /* MUST match .chats */
-    position: relative;
-    display: flex;
-    align-items: center;
+  width: 100%;
+  max-width: 780px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: 6px 8px 6px 18px;
+  transition:
+    background-color 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out);
 }
 
-input {
-    width: 100%;
-    padding: 18px 52px 18px 18px;
-    font-size: 0.9rem;
-    border-radius: 16px;
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    background: rgba(15, 23, 42, 0.85);
-    color: #e5e7eb;
+.inputBox:hover {
+  background-color: var(--bg-elevated);
 }
 
-input::placeholder {
-    color: #94a3b8;
+.inputBox:focus-within {
+  background-color: var(--bg-elevated);
+  border-color: var(--accent-orange);
+  box-shadow:
+    0 0 0 3px rgba(255, 107, 53, 0.14),
+    var(--shadow-md);
 }
 
-input:focus {
-    outline: none;
-    border-color: rgba(96, 165, 250, 0.6);
+.inputBox input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 10px 12px 10px 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.inputBox input::placeholder {
+  color: var(--text-muted);
+}
+
+.inputBox input:focus {
+  outline: none;
 }
 
 #submit {
-    height: 36px;
-    width: 36px;
-    position: absolute;
-    right: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: #9ca3af;
+  flex-shrink: 0;
+  height: 38px;
+  width: 38px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-orange);
+  color: var(--bg-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 107, 53, 0.24);
+  transition:
+    transform 0.15s var(--ease-out),
+    background-color 0.15s var(--ease-out),
+    box-shadow 0.15s var(--ease-out);
 }
 
 #submit:hover {
-    color: #e5e7eb;
+  background-color: var(--accent-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 107, 53, 0.34);
+}
+
+#submit:active {
+  transform: scale(0.95);
 }
 
 .info {
-    font-size: 0.75rem;
-    color: #94a3b8;
-    margin-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-align: center;
 }
 
 /* =====================
    RESPONSIVE
 ===================== */
-
 @media (max-width: 768px) {
-    .navbar {
-        padding: 1rem 1.4rem;
-    }
+  .navbar {
+    padding: 0 16px;
+  }
 
-    input {
-        font-size: 0.85rem;
-    }
+  .mobileMenuBtn {
+    display: inline-flex;
+  }
+
+  .navBadge {
+    display: none;
+  }
+
+  .chatInput {
+    padding: 8px 16px 14px;
+  }
+
+  .inputBox {
+    padding: 5px 6px 5px 14px;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .dropDown {
+    animation: none;
+  }
+
+  .mobileMenuBtn,
+  .userIcon,
+  .dropDownItem,
+  .dropDownItem i,
+  .inputBox,
+  #submit {
+    transition: none;
+  }
+}
